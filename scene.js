@@ -47,7 +47,7 @@
   };
 
   /* 3 x 5 pixel letters for the signs */
-  const FONT = { A: [2, 5, 7, 5, 5], C: [7, 4, 4, 4, 7], D: [6, 5, 5, 5, 6], N: [6, 5, 5, 5, 5], U: [5, 5, 5, 5, 7], B: [6, 5, 6, 5, 6], E: [7, 4, 6, 4, 7], G: [7, 4, 5, 5, 7], H: [5, 5, 7, 5, 5], I: [7, 2, 2, 2, 7], L: [4, 4, 4, 4, 7], M: [5, 7, 7, 5, 5], O: [7, 5, 5, 5, 7], R: [6, 5, 6, 5, 5], S: [7, 4, 7, 1, 7], T: [7, 2, 2, 2, 2], Y: [5, 5, 2, 2, 2], 2: [7, 1, 7, 4, 7] };
+  const FONT = { A: [2, 5, 7, 5, 5], C: [7, 4, 4, 4, 7], D: [6, 5, 5, 5, 6], N: [6, 5, 5, 5, 5], U: [5, 5, 5, 5, 7], B: [6, 5, 6, 5, 6], E: [7, 4, 6, 4, 7], G: [7, 4, 5, 5, 7], H: [5, 5, 7, 5, 5], I: [7, 2, 2, 2, 7], L: [4, 4, 4, 4, 7], M: [5, 7, 7, 5, 5], J: [1, 1, 1, 5, 7], O: [7, 5, 5, 5, 7], P: [7, 5, 7, 4, 4], R: [6, 5, 6, 5, 5], S: [7, 4, 7, 1, 7], T: [7, 2, 2, 2, 2], Y: [5, 5, 2, 2, 2], 2: [7, 1, 7, 4, 7] };
   const word = (text, x, y, c, k = 1) => {
     [...text].forEach((ch, i) => (FONT[ch] || []).forEach((row, r) => { for (let b = 0; b < 3; b++) if (row & (4 >> b)) R(x + (i * 4 + b) * k, y + r * k, k, k, c); }));
   };
@@ -155,19 +155,34 @@
     R(x + 5, y + 56, 38, 14, mix(dark, LAMP, 0.7 * on)); R(x + 48, y + 56, 12, 18, mix(dark, LAMP, 0.5 * on));
     for (const p of [12, 27]) { R(x + p, y + 63, 8, 1, dark); R(x + p + 3, y + 64, 1, 6, dark); R(x + p + 3, y + 60, 1, 2, LIT[2], on); } doorLight(x + 48, 12, on);
   }
-  function gym(x, on) {
-    const w = 118, h = 88, y = ground() - h, wall = tint('#6f6672'), dark = tint('#2a2433', 0.6), trim = tint('#b8a9a6', 0.45), room = mix(dark, hex('#f2b45f'), 0.85 * on);
-    R(x, y, w, h, wall); R(x, y, w, 3, trim); R(x, y + 40, w, 3, trim);
-    R(x + 8, y - 17, 34, 15, dark); word('GYM', x + 14, y - 14, on > 0.2 ? hex('#f08a4b') : trim, 2);
-    R(x + 7, y + 10, 104, 26, room); R(x + 7, y + 49, 78, 32, room);
-    for (let i = 1; i < 5; i++) R(x + 7 + i * 21, y + 10, 1, 26, dark);
-    for (let i = 1; i < 3; i++) R(x + 7 + i * 26, y + 49, 1, 32, dark);
-    /* one lifter, who presses while you watch */
-    const up = still ? 5 : Math.round((Math.sin(now / 520) + 1) * 3.5), px = x + 46, py = y + 81, d = tint('#1b1522', 0.2);
-    R(px - 2, py - 9, 2, 9, d); R(px + 2, py - 9, 2, 9, d); R(px - 2, py - 17, 6, 9, d); R(px - 1, py - 22, 4, 4, d);
-    R(px - 4, py - 19 - up, 1, 5 + up, d); R(px + 5, py - 19 - up, 1, 5 + up, d); R(px - 13, py - 20 - up, 28, 1, d); R(px - 14, py - 24 - up, 3, 9, d); R(px + 13, py - 24 - up, 3, 9, d);
-    for (let i = 0; i < 3; i++) { R(x + 16 + i * 32, y + 26, 13, 2, d); R(x + 27 + i * 32, y + 16, 2, 10, d); }
-    R(x + 92, y + 55, 17, 33, mix(dark, LAMP, 0.65 * on)); R(x + 100, y + 55, 1, 33, dark); doorLight(x + 92, 17, on);
+  /* a night market on the quay: one stall for every project listed on the page */
+  const projects = Math.max(1, document.querySelectorAll('.projects > li').length);
+  const STALL = 38, GAP = 6, marketWidth = projects * (STALL + GAP) - GAP;
+  const AWNINGS = ['#a83a3f', '#c98a2e', '#3f7f78', '#7c4a86'];
+  const WARES = [
+    /* a laptop, a cog, a light bulb, a parcel */
+    (x, y, d) => { R(x, y, 11, 7, d); R(x + 1, y + 1, 9, 5, hex('#bfe3d8')); R(x + 2, y + 2, 5, 1, d); R(x + 2, y + 4, 3, 1, d); R(x - 1, y + 7, 13, 1, d); },
+    (x, y, d) => { R(x + 4, y, 3, 8, d); R(x + 1, y + 3, 9, 3, d); R(x + 2, y + 1, 7, 6, d); R(x + 4, y + 3, 3, 2, LIT[0]); },
+    (x, y, d) => { R(x + 3, y, 5, 5, hex('#fff1c4')); R(x + 2, y + 1, 7, 3, hex('#fff1c4')); R(x + 4, y + 5, 3, 3, d); },
+    (x, y, d) => { R(x + 1, y + 1, 10, 7, hex('#8a5a3c')); R(x + 5, y + 1, 2, 7, d); R(x + 1, y + 3, 10, 1, d); },
+  ];
+  function market(x, on) {
+    const g = ground(), dark = tint('#2f2028', 0.55), wood = tint('#8b5b3e', 0.35), plank = tint('#6d4531', 0.4), cream = tint('#f1dfbf', 0.3), item = hex('#2b1c24');
+    for (let n = 0; n < projects; n++) {
+      const sx = x + n * (STALL + GAP), cloth = tint(AWNINGS[n % AWNINGS.length], 0.25);
+      R(sx + 2, g - 34, 2, 34, dark); R(sx + STALL - 4, g - 34, 2, 34, dark);
+      R(sx + 4, g - 32, STALL - 8, 19, mix(dark, hex('#ffbf62'), 0.82 * on));
+      WARES[n % WARES.length](sx + 13, g - 22, item);
+      R(sx + 18, g - 31, 2, 3, dark); R(sx + 17, g - 28, 4, 2, LIT[2], 0.35 + 0.65 * on);
+      R(sx + 1, g - 14, STALL - 2, 2, cream); R(sx + 2, g - 12, STALL - 4, 12, wood); for (let k = 1; k < 4; k++) R(sx + 2, g - 12 + k * 3, STALL - 4, 1, plank);
+      for (let k = 0; k * 4 < STALL; k++) { const c = k % 2 ? cream : cloth; R(sx + k * 4, g - 41, Math.min(4, STALL - k * 4), 8, c); R(sx + k * 4 + 1, g - 33, Math.min(2, STALL - k * 4 - 1), 1, c); }
+      doorLight(sx + 6, STALL - 12, on * 0.8);
+    }
+    /* the sign hangs on the middle of the row */
+    const mid = Math.round(x + marketWidth / 2); R(mid - 19, g - 11, 38, 9, dark); word('PROJECTS', mid - 16, g - 9, on > 0.2 ? LIT[2] : cream);
+    /* a string of lights above the roofs */
+    const w = marketWidth + 16; for (let k = 0; k <= w; k++) { const f = (k / w) * projects % 1, y = g - 53 + 5 * 4 * f * (1 - f); R(x - 8 + k, y, 1, 1, dark); if (k % 6 === 3) R(x - 8 + k, y + 1, 2, 2, LIT[(k / 3 | 0) % 3], (0.35 + 0.65 * on) * (still ? 1 : 0.75 + 0.25 * Math.sin(now / 500 + k))); }
+    for (const p of [-8, marketWidth + 8]) R(x + p, g - 54, 1, 54, dark);
   }
   function university(x, on) {
     const w = 150, h = 92, y = ground() - h, wall = tint('#a24f3f'), stone = tint('#d8b893', 0.42), dark = tint('#3a2230', 0.6), roof = tint('#4b3a4c', 0.5);
@@ -203,7 +218,7 @@
   function drawLamps() {
     const g = ground(), on = clamp(1 - (T - 0.86) / 0.1), first = Math.floor(cam / 92) - 1, iron = tint('#241a2a', 0.4);
     for (let i = first; i < first + Math.ceil(W / 92) + 3; i++) {
-      const wx = i * 92 + 30; if ([[470, 650], [800, 930], [1130, 1290], [1420, 1600]].some(([a, b]) => wx > a && wx < b)) continue;
+      const wx = i * 92 + 30; if ([[470, 650], [865 - marketWidth / 2 - 14, 865 + marketWidth / 2 + 14], [1130, 1290], [1420, 1600]].some(([a, b]) => wx > a && wx < b)) continue;
       const x = wx - cam; R(x, g - 34, 1, 34, iron); R(x - 1, g - 2, 3, 2, iron); R(x - 2, g - 39, 5, 5, mix(iron, LAMP, on)); R(x - 1, g - 41, 3, 2, iron);
       if (on > 0) { disc(ctx, x, g - 37, 12, LAMP, 0.07 * on); disc(ctx, x, g - 37, 7, LAMP, 0.12 * on); for (let k = 0; k < 5; k++) R(x - 5 - k * 2, g + k, 11 + k * 4, 1, LAMP, 0.16 * on); }
     }
@@ -223,8 +238,8 @@
   }
 
   /* where the camera stands for each section, in world pixels */
-  const WORLD = { moon: 210, letter: 350, guests: 580, gym: 865, university: 1210, tram: 1510, sunrise: 1830 };
-  const TIME = { moon: 0, letter: 0.1, guests: 0.26, gym: 0.44, university: 0.6, tram: 0.78, sunrise: 1 };
+  const WORLD = { moon: 210, letter: 350, guests: 580, projects: 865, university: 1210, tram: 1510, sunrise: 1830 };
+  const TIME = { moon: 0, letter: 0.1, guests: 0.26, projects: 0.44, university: 0.6, tram: 0.78, sunrise: 1 };
 
   function progress() {
     WORLD.guests = mobile ? 546 : 580;
@@ -245,7 +260,7 @@
     const { mx } = drawSky(); drawBuda(); drawRiver(mx); drawBridge(); drawEmbankment();
     const near = (c, r) => clamp(1.5 - Math.abs(pos.x - c) / r) * clamp(1 - (T - 0.88) / 0.12) || 0;
     const show = (x, w, fn, on) => { if (x - cam < W + 40 && x + w - cam > -80) fn(x - cam, on); };
-    show(490, 104, hotel, near(580, 130)); show(606, 66, restaurant, near(580, 130)); show(806, 118, gym, near(865, 130)); show(1135, 150, university, near(1210, 140)); show(1450, 122, tram, near(1510, 140)); show(1850, 22, bench, 0);
+    show(490, 104, hotel, near(580, 130)); show(606, 66, restaurant, near(580, 130)); show(865 - marketWidth / 2, marketWidth, market, near(865, 130)); show(1135, 150, university, near(1210, 140)); show(1450, 122, tram, near(1510, 140)); show(1850, 22, bench, 0);
     drawLamps();
   }
 
