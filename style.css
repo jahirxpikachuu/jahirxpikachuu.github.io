@@ -1,5 +1,5 @@
 /* Hallmark · shape: Night Walk · genre: atmospheric · theme: custom · job: hire · idea: "Scrolling walks Jahir home along the Danube, from a hotel shift to sunrise" · vibe: "warm lamplight, river, one long shift"
- * paper: oklch(19% 0.045 302) · accent: oklch(80% 0.13 68) · display: Piazzolla · body: Figtree · outlier: Pixelify Sans (wordmark) · hero: headline on the open night sky, the lift opening beside it · nav: floating bar that lights the section you are walking past · footer: one line and the motion switch · imagery: one photograph of Jahir, one lake photograph redrawn in the pixels of the scene, three app captures · signature: the pixel Budapest that scrolling walks through until sunrise
+ * paper: oklch(19% 0.045 302) · accent: oklch(80% 0.13 68) · display: Piazzolla · body: Figtree · outlier: Pixelify Sans (wordmark) · hero: headline on the open night sky, the lift opening beside it · nav: floating bar that lights the section you are walking past · footer: one line and the motion switch · imagery: one photograph of Jahir, one lake photograph redrawn in the pixels of the scene, no screenshots · signature: the pixel Budapest that scrolling walks through until sunrise
  * axes: dark/roman-serif/warm · posture: Drenched, the night scene is the ground and lamplight the one accent · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · waive 26b · no control on this page can be disabled, there are no form fields · every button on the page always works */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the scene carries a lot; kept every card still so only the street moves */
@@ -70,12 +70,19 @@ h1 { max-width: 13ch; font-size: var(--text-display); font-weight: 600; line-hei
 
 .skills, .quick dl { margin: 0; }
 .where { color: var(--color-accent); }
-/* the app */
-.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); max-width: 1000px; margin: var(--space-4xl) 0 0; padding: var(--space-xl); list-style: none; background: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-.shots figure { display: grid; gap: var(--space-md); margin: 0; }
-.shots img { width: 100%; border-radius: var(--radius-card); }
-.shots figcaption { color: var(--color-ink-2); }
-.shots strong { display: block; color: var(--color-ink); font-size: var(--text-lg); font-weight: 600; }
+/* projects */
+.card--wide { max-width: none; padding-block: var(--space-lg); }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.projects > li { display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: var(--space-sm); padding-inline: var(--space-lg); border-inline-start: var(--rule-hair) solid var(--color-rule); }
+.projects > li:first-child { padding-inline-start: 0; border: 0; }
+.projects > li:last-child { padding-inline-end: 0; }
+.projects h3 { font-size: var(--text-xl); font-weight: 600; line-height: 1.2; }
+.projects__when.projects__when { margin-block-start: calc(-1 * var(--space-xs)); color: var(--color-accent); }
+.projects p { font-size: var(--text-md); line-height: 1.55; }
+.projects__why { color: var(--color-ink-2); }
+.projects__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+.projects__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--color-accent); }
+.projects__links a:hover { color: var(--color-accent); }
 
 /* timeline */
 .line { display: grid; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
@@ -123,8 +130,9 @@ h1 { max-width: 13ch; font-size: var(--text-display); font-weight: 600; line-hei
   .stop { padding-block: 84svh 0; scroll-margin-block-start: calc(var(--space-3xl) - 84svh); }
   #letter { padding-block-start: 30svh; }
   .card { max-width: 640px; margin-inline: auto; }
-  .shots { margin-block-start: var(--space-lg); gap: var(--space-md); padding: var(--space-lg); }
   .stop--dawn { padding-block-end: var(--space-xl); }
+  .projects { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .projects > li { grid-row: auto; grid-template-rows: none; gap: var(--space-sm); padding: var(--space-lg) 0 0; border: 0; border-block-start: var(--rule-hair) solid var(--color-rule); }
 }
 @media (max-width: 40rem) {
   .bar { gap: var(--space-xs); padding-block: var(--space-sm); }
@@ -134,8 +142,6 @@ h1 { max-width: 13ch; font-size: var(--text-display); font-weight: 600; line-hei
   .card, .card__body { padding: var(--space-lg); }
   .card--dawn { padding: 0; }
   .line li { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .shots { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .shots li { scroll-snap-align: center; }
   .quick { padding: var(--space-lg) var(--space-lg) 0; }
   .quick .actions { position: sticky; inset-block-end: 0; gap: var(--space-xs); padding-block: var(--space-md); background: var(--color-paper); }
   .quick .button { flex: 1; padding-inline: var(--space-sm); }
