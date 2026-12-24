@@ -8,7 +8,10 @@
 
 html { scroll-behavior: smooth; }
 body { min-height: 100svh; }
-#scene { position: fixed; inset: 0; z-index: -1; image-rendering: pixelated; pointer-events: none; }
+/* The scene sits in front of the page background and behind the content, so a
+   browser extension that recolours the page cannot cover it. */
+main, .foot { position: relative; z-index: var(--z-base); }
+#scene { position: fixed; inset: 0; z-index: 0; image-rendering: pixelated; pointer-events: none; }
 html:not(.js) .needs-js { display: none; }
 .skip { position: fixed; inset-block-start: var(--space-xs); inset-inline-start: var(--space-xs); z-index: var(--z-toast); padding: var(--space-sm) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); transform: translateY(-200%); }
 .skip:focus { transform: none; }
