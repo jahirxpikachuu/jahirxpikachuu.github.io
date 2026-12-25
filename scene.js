@@ -157,7 +157,7 @@
   }
   /* a night market on the quay: one stall for every project listed on the page */
   const projects = Math.max(1, document.querySelectorAll('.projects > li').length);
-  const STALL = 38, GAP = 6, marketWidth = projects * (STALL + GAP) - GAP;
+  const STALL = 38, GAP = 6, marketWidth = projects * (STALL + GAP) - GAP, MARKET = 849;
   const AWNINGS = ['#a83a3f', '#c98a2e', '#3f7f78', '#7c4a86'];
   const WARES = [
     /* a laptop, a cog, a light bulb, a parcel */
@@ -218,7 +218,7 @@
   function drawLamps() {
     const g = ground(), on = clamp(1 - (T - 0.86) / 0.1), first = Math.floor(cam / 92) - 1, iron = tint('#241a2a', 0.4);
     for (let i = first; i < first + Math.ceil(W / 92) + 3; i++) {
-      const wx = i * 92 + 30; if ([[470, 650], [865 - marketWidth / 2 - 14, 865 + marketWidth / 2 + 14], [1130, 1290], [1420, 1600]].some(([a, b]) => wx > a && wx < b)) continue;
+      const wx = i * 92 + 30; if ([[470, 650], [MARKET - marketWidth / 2 - 14, MARKET + marketWidth / 2 + 14], [1130, 1290], [1420, 1600]].some(([a, b]) => wx > a && wx < b)) continue;
       const x = wx - cam; R(x, g - 34, 1, 34, iron); R(x - 1, g - 2, 3, 2, iron); R(x - 2, g - 39, 5, 5, mix(iron, LAMP, on)); R(x - 1, g - 41, 3, 2, iron);
       if (on > 0) { disc(ctx, x, g - 37, 12, LAMP, 0.07 * on); disc(ctx, x, g - 37, 7, LAMP, 0.12 * on); for (let k = 0; k < 5; k++) R(x - 5 - k * 2, g + k, 11 + k * 4, 1, LAMP, 0.16 * on); }
     }
@@ -260,7 +260,7 @@
     const { mx } = drawSky(); drawBuda(); drawRiver(mx); drawBridge(); drawEmbankment();
     const near = (c, r) => clamp(1.5 - Math.abs(pos.x - c) / r) * clamp(1 - (T - 0.88) / 0.12) || 0;
     const show = (x, w, fn, on) => { if (x - cam < W + 40 && x + w - cam > -80) fn(x - cam, on); };
-    show(490, 104, hotel, near(580, 130)); show(606, 66, restaurant, near(580, 130)); show(865 - marketWidth / 2, marketWidth, market, near(865, 130)); show(1135, 150, university, near(1210, 140)); show(1450, 122, tram, near(1510, 140)); show(1850, 22, bench, 0);
+    show(490, 104, hotel, near(580, 130)); show(606, 66, restaurant, near(580, 130)); show(MARKET - marketWidth / 2, marketWidth, market, near(865, 130)); show(1135, 150, university, near(1210, 140)); show(1450, 122, tram, near(1510, 140)); show(1850, 22, bench, 0);
     drawLamps();
   }
 
